@@ -1,0 +1,58 @@
+:root{
+  --navy:#1F3A5F; --gold:#B8955A; --red:#A8322D;
+  --bg:#F7F3EA; --card:#FFFFFF; --text:#1c2430; --muted:#5b6572; --border:#E3D9C4;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--navy);color:#fff}
+.brand{display:flex;align-items:center;gap:.9rem}
+.logo{width:52px;height:52px;border-radius:14px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:1.8rem;font-weight:700}
+h1{margin:0;font-size:1.5rem;letter-spacing:.02em}
+header p{margin:.15rem 0 0;color:#E9DFC8}
+main{max-width:880px;margin:0 auto;padding:1.25rem;display:grid;gap:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.1rem 1.25rem;box-shadow:0 2px 10px rgba(31,58,95,.06)}
+.card h2{margin:.1rem 0 1rem;color:var(--navy);font-size:1.15rem;border-bottom:2px solid var(--gold);padding-bottom:.45rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.9rem}
+label{display:grid;gap:.35rem;font-weight:600;font-size:.92rem}
+label.wide{margin-bottom:.9rem}
+input,select{padding:.6rem .7rem;border:1px solid var(--border);border-radius:10px;font:inherit;background:#FFFDF7}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.hint{color:var(--muted);margin:.2rem 0 1rem;line-height:1.7}
+.player{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.6rem}
+button{padding:.6rem 1.1rem;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:#EEF2F8}
+button.primary{background:var(--navy);color:#fff}
+button.primary:hover{background:#2a4c79}
+#langToggle{background:transparent;color:#fff;border-color:var(--gold)}
+progress{width:100%;height:14px;margin-top:.9rem;accent-color:var(--gold)}
+#nowPlaying,#planStats{color:var(--muted);font-size:.92rem}
+.plan-list{margin-top:1rem;display:grid;gap:.45rem;max-height:420px;overflow:auto}
+.plan-item{display:flex;justify-content:space-between;align-items:center;gap:.8rem;border:1px solid var(--border);border-radius:10px;padding:.55rem .8rem;background:#FFFDF7}
+.plan-item.done{opacity:.55;text-decoration:line-through}
+.badge{font-size:.78rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;background:var(--gold);color:var(--navy)}
+.badge.review{background:#E7EDF5;color:var(--navy)}
+footer{text-align:center;color:var(--muted);padding:.5rem 0 1.5rem}
+@media (max-width:560px){header{flex-direction:column;align-items:flex-start}}
+
+.header-actions{display:flex;gap:.5rem}
+#themeToggle{background:transparent;color:#fff;border-color:var(--gold)}
+label.check{flex-direction:row;align-items:center;display:flex;gap:.5rem}
+label.check input{width:1.2rem;height:1.2rem;accent-color:var(--navy)}
+.import-label{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--navy);border-radius:999px;padding:.55rem 1rem;cursor:pointer;color:var(--navy);background:#fff}
+.import-label input{max-width:9rem;border:0;padding:0;background:transparent}
+.badge.tier-new{background:var(--gold);color:var(--navy)}
+.badge.tier-recent{background:#DCE8D8;color:#2E5339}
+.badge.tier-distant{background:#E7EDF5;color:var(--navy)}
+:root[data-theme="dark"]{--bg:#10161F;--card:#1A2331;--text:#EEF2F8;--muted:#A9B4C4;--border:#2E3B4F}
+:root[data-theme="dark"] .card h2{color:#E9DFC8}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select{background:#121A26;color:var(--text)}
+:root[data-theme="dark"] .plan-item{background:#121A26}
+:root[data-theme="dark"] button{background:#1A2331;color:#E9DFC8;border-color:var(--gold)}
+:root[data-theme="dark"] button.primary{background:var(--gold);color:var(--navy)}
+:root[data-theme="dark"] .import-label{background:#1A2331;color:#E9DFC8;border-color:var(--gold)}
+@media (max-width:560px){
+  main{padding:.8rem}.grid{grid-template-columns:1fr 1fr}
+  .player button,.import-label{flex:1 1 auto;justify-content:center;text-align:center}
+  .plan-item{flex-wrap:wrap}
+}
+@media (max-width:380px){.grid{grid-template-columns:1fr}}

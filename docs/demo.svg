@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" font-family="Segoe UI,Tahoma,Arial,sans-serif">
+<rect width="880" height="520" fill="#F7F3EA"/>
+<rect width="880" height="92" fill="#1F3A5F"/>
+<rect x="36" y="20" width="52" height="52" rx="14" fill="#B8955A"/>
+<text x="62" y="60" font-size="34" text-anchor="middle" fill="#1F3A5F" font-weight="bold">أ</text>
+<text x="108" y="48" font-size="30" fill="#fff" font-weight="bold">ustaz-hifz</text>
+<text x="108" y="74" font-size="16" fill="#E9DFC8">Qur'an memorisation repetition &amp; spaced-review planner</text>
+<g font-size="19" fill="#1c2430">
+<rect x="36" y="118" width="808" height="150" rx="16" fill="#fff" stroke="#E3D9C4"/>
+<text x="64" y="152" font-weight="bold" fill="#1F3A5F">Memorisation range</text>
+<text x="64" y="196">Surah: Al-Fatihah (7)   ·   Ayahs 1–7   ·   Repeats ×5</text>
+<text x="64" y="236">Smart silence 1.2× ayah duration   ·   Cumulative linking 1, 2, 1+2…</text>
+<rect x="36" y="288" width="808" height="96" rx="16" fill="#fff" stroke="#E3D9C4"/>
+<text x="64" y="322" font-weight="bold" fill="#1F3A5F">Recitation audio — bring your own (human voice only, no TTS, no music)</text>
+<g>
+<rect x="64" y="338" width="210" height="34" rx="17" fill="#1F3A5F"/>
+<text x="169" y="361" text-anchor="middle" fill="#fff" font-weight="bold">▶ Play repetition</text>
+<rect x="292" y="338" width="430" height="14" rx="7" fill="#E7EDF5"/>
+<rect x="292" y="338" height="14" rx="7" fill="#B8955A">
+<animate attributeName="width" values="30;430;30" dur="6s" repeatCount="indefinite"/>
+</rect>
+</g>
+<rect x="36" y="404" width="808" height="84" rx="16" fill="#fff" stroke="#E3D9C4"/>
+<text x="64" y="438" font-weight="bold" fill="#1F3A5F">3-tier spaced review</text>
+<text x="64" y="470">New  ·  Recent past (+1 +2 +4 days)  ·  Distant past (+7 +14 +30 days)  ·  Offline PWA</text>
+</g>
+</svg>

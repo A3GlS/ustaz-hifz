@@ -1,0 +1,15 @@
+{
+  "name": "ustaz-hifz — Qur'an Memorisation Planner",
+  "short_name": "ustaz-hifz",
+  "description": "Qur'an memorisation repetition player and spaced-review planner. Bring your own recitation audio.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#F7F3EA",
+  "theme_color": "#1F3A5F",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

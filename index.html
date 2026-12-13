@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ustaz-hifz — Qur'an Memorisation Repetition & Review Planner</title>
+<meta name="description" content="Free open-source Qur'an memorisation repetition player and spaced-review planner. Bring your own recitation audio; no text or audio is bundled.">
+<meta name="theme-color" content="#1F3A5F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">أ</div>
+    <div>
+      <h1>ustaz-hifz</h1>
+      <p data-i18n="tagline">مخطّط تكرار ومراجعة حفظ القرآن الكريم</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="themeToggle" type="button" aria-label="Dark mode">🌙</button>
+    <button id="langToggle" type="button">English</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="rangeTitle">
+    <h2 id="rangeTitle" data-i18n="range">نطاق الحفظ</h2>
+    <div class="grid">
+      <label><span data-i18n="surah">السورة</span>
+        <select id="surah"></select>
+      </label>
+      <label><span data-i18n="fromAyah">من آية</span>
+        <input id="fromAyah" type="number" min="1" value="1">
+      </label>
+      <label><span data-i18n="toAyah">إلى آية</span>
+        <input id="toAyah" type="number" min="1" value="7">
+      </label>
+      <label><span data-i18n="repeatsPerAyah">تكرار كل آية</span>
+        <input id="repeatsPerAyah" type="number" min="1" max="100" value="5">
+      </label>
+      <label><span data-i18n="rangeRepeats">تكرار النطاق كاملًا</span>
+        <input id="rangeRepeats" type="number" min="1" max="100" value="3">
+      </label>
+      <label><span data-i18n="gapMode">وضع الصمت</span>
+        <select id="gapMode">
+          <option value="smart" data-i18n="gapSmart">ذكي: بقدر مدة الآية</option>
+          <option value="fixed" data-i18n="gapFixed">ثابت بالثواني</option>
+        </select>
+      </label>
+      <label><span data-i18n="gapMultiplier">مضاعف الصمت الذكي</span>
+        <select id="gapMultiplier">
+          <option value="1">1.0×</option>
+          <option value="1.2" selected>1.2×</option>
+          <option value="1.5">1.5×</option>
+        </select>
+      </label>
+      <label><span data-i18n="gap">صمت ثابت احتياطي (ثوانٍ)</span>
+        <input id="gapSeconds" type="number" min="0" max="30" step="0.5" value="2">
+      </label>
+      <label class="check"><input id="cumulative" type="checkbox"> <span data-i18n="cumulative">ربط تراكمي (١، ٢، ١+٢…)</span></label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="audioTitle">
+    <h2 id="audioTitle" data-i18n="audio">صوت التلاوة (من عندك)</h2>
+    <p class="hint" data-i18n="audioHint">المشروع لا يحتوي أي نص أو صوت للقرآن. الصق قالب رابط صوت تلاوة بشرية تملك حق استخدامه، أو اختر ملفات صوت من جهازك. لا تحويل نص إلى صوت أبدًا.</p>
+    <label class="wide"><span data-i18n="urlTemplate">قالب رابط الصوت</span>
+      <input id="urlTemplate" type="url" dir="ltr" placeholder="https://example.com/audio/{surah3}{ayah3}.mp3">
+    </label>
+    <label class="wide"><span data-i18n="localFiles">أو ملفات صوت محلية (بترتيب الآيات)</span>
+      <input id="localFiles" type="file" accept="audio/*" multiple>
+    </label>
+    <div class="player">
+      <button id="playBtn" type="button" class="primary" data-i18n="play">▶ تشغيل التكرار</button>
+      <button id="pauseBtn" type="button" data-i18n="pause">إيقاف مؤقت</button>
+      <button id="stopBtn" type="button" data-i18n="stop">إنهاء</button>
+      <span id="nowPlaying" role="status"></span>
+    </div>
+    <progress id="queueProgress" value="0" max="100"></progress>
+  </section>
+
+  <section class="card" aria-labelledby="planTitle">
+    <h2 id="planTitle" data-i18n="plan">خطة الحفظ والمراجعة المتباعدة</h2>
+    <div class="grid">
+      <label><span data-i18n="ayahsPerDay">آيات جديدة يوميًا</span>
+        <input id="ayahsPerDay" type="number" min="1" max="100" value="5">
+      </label>
+      <label><span data-i18n="startDate">تاريخ البدء</span>
+        <input id="startDate" type="date">
+      </label>
+    </div>
+    <div class="player">
+      <button id="planBtn" type="button" class="primary" data-i18n="makePlan">إنشاء الخطة</button>
+      <button id="exportJson" type="button">JSON</button>
+      <button id="exportCsv" type="button">CSV</button>
+      <button id="exportBackup" type="button" data-i18n="exportBackup">نسخة احتياطية</button>
+      <label class="import-label"><span data-i18n="importBackup">استيراد نسخة</span>
+        <input id="importBackup" type="file" accept="application/json">
+      </label>
+      <span id="planStats" role="status"></span>
+    </div>
+    <div id="planList" class="plan-list"></div>
+  </section>
+
+  <footer>
+    <p data-i18n="footer">مشروع مفتوح المصدر برخصة MIT من أُستاذ. تقدّمك يُحفظ في متصفحك فقط.</p>
+  </footer>
+</main>
+
+<script src="src/surahs.js"></script>
+<script src="src/schedule.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
