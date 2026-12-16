@@ -42,6 +42,14 @@ Example: `https://example.com/audio/{surah3}{ayah3}.mp3`
 
 Or select local audio files (in ayah order) — they never leave your device.
 
+### Player shortcuts
+
+With focus outside form controls, press **Space** to start, pause or resume.
+Use **Right** for the next ayah and **Left** for the previous one in English.
+In Arabic, **Left** advances and **Right** goes back. The arrows skip consecutive
+repeats of the same ayah and follow the order of the current queue.
+On a player button, the arrows still work and Space activates the button.
+
 ## Features
 
 - All 114 surahs with ayah-count validation (6,236 ayahs total)
@@ -93,5 +101,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports, translations and accessibil
 - صمت ذكي بقدر مدة الآية (1.0 أو 1.2 أو 1.5 ضعف) للترديد بصوتك، وربط تراكمي (١، ٢، ١+٢…).
 - خطة حفظ يومية بمراجعات ثلاثية: جديد وماضٍ قريب وماضٍ بعيد، قابلة للتصدير JSON أو CSV.
 - تقدّمك وإعداداتك في متصفحك فقط مع نسخة احتياطية JSON، ويعمل دون إنترنت كتطبيق PWA، وفيه وضع ليلي.
+
+خارج حقول الإدخال والأزرار، اضغط على مفتاح المسافة للتشغيل أو الإيقاف المؤقت أو المتابعة. في الواجهة العربية، ينقلك السهم الأيسر إلى الآية التالية والسهم الأيمن إلى الآية السابقة، مع تخطّي التكرارات المتتالية للآية نفسها. عند التركيز على أحد أزرار المشغّل، تبقى الأسهم فعّالة ويُشغّل مفتاح المسافة الزرّ المحدّد.
 
 افتح `index.html` مباشرة، أو شغّل `python3 -m http.server 8000` وافتح `http://localhost:8000`.

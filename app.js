@@ -64,11 +64,18 @@ function restoreSettings() {
 
 // --- Repetition player ---
 let audio = new Audio(); let queue = []; let qIndex = 0; let gapTimer = null; let playing = false; let localUrls = {};
+let paused = false; let playAttempt = 0;
 function sourceFor(item) {
   if (localUrls[item.ayah]) return localUrls[item.ayah];
   return S.audioUrl($('urlTemplate').value.trim(), item.surah, item.ayah);
 }
+function resumeAudio() {
+  // A delayed rejection from a superseded play() must not cancel the new ayah.
+  const attempt = ++playAttempt;
+  audio.play().catch(() => { if (attempt === playAttempt) stopPlayer(t().needAudio); });
+}
 function playNext() {
+  clearTimeout(gapTimer);
   if (!playing) return;
   if (qIndex >= queue.length) { stopPlayer(t().finished); return; }
   const item = queue[qIndex];
@@ -77,19 +84,20 @@ function playNext() {
   $('nowPlaying').textContent = t().now(item.surah, item.ayah, item.repeatIndex, item.rangeRepeatIndex);
   $('queueProgress').value = Math.round((qIndex / queue.length) * 100);
   audio.src = src;
-  audio.play().catch(() => stopPlayer(t().needAudio));
+  if (!paused) resumeAudio();
 }
 audio.addEventListener('ended', () => {
-  qIndex++;
+  if (!playing || paused || !audio.ended) return;
+  if (qIndex + 1 >= queue.length) { stopPlayer(t().finished); return; }
   const fallback = Math.max(0, Number($('gapSeconds').value) || 0) * 1000;
   const gap = $('gapMode').value === 'smart'
     ? S.smartGapMs(audio.duration, Number($('gapMultiplier').value), fallback)
     : fallback;
-  if (qIndex >= queue.length) { playNext(); return; }
-  gapTimer = setTimeout(playNext, gap);
+  // Keep the displayed ayah current for arrow navigation during a gap.
+  gapTimer = setTimeout(() => { qIndex++; playNext(); }, gap);
 });
 function stopPlayer(msg) {
-  playing = false; clearTimeout(gapTimer); audio.pause(); audio.removeAttribute('src');
+  playing = false; playAttempt++; clearTimeout(gapTimer); audio.pause(); audio.removeAttribute('src');
   if (msg) $('nowPlaying').textContent = msg;
   $('queueProgress').value = msg === t().finished ? 100 : 0;
 }
@@ -99,12 +107,40 @@ $('playBtn').addEventListener('click', () => {
       repeatsPerAyah: Number($('repeatsPerAyah').value), rangeRepeats: Number($('rangeRepeats').value) };
     queue = $('cumulative').checked ? S.buildCumulativeQueue(opts) : S.buildQueue(opts);
   } catch (e) { $('nowPlaying').textContent = e.message; return; }
-  saveSettings(); qIndex = 0; playing = true; playNext();
+  saveSettings(); qIndex = 0; playing = true; paused = false; playNext();
 });
 $('pauseBtn').addEventListener('click', () => {
-  if (audio.paused && playing) { audio.play(); } else { audio.pause(); clearTimeout(gapTimer); }
+  if (!playing) return;
+  paused = !paused;
+  if (paused) { playAttempt++; clearTimeout(gapTimer); audio.pause(); }
+  else if (audio.ended) { qIndex++; playNext(); }
+  else resumeAudio();
 });
 $('stopBtn').addEventListener('click', () => stopPlayer(''));
+
+function moveAyah(step) {
+  // Follow the actual queue (including cumulative linking), skipping repeats.
+  let next = qIndex + step;
+  while (queue[next]?.ayah === queue[qIndex].ayah) next += step;
+  if (!queue[next]) return;
+  while (queue[next - 1]?.ayah === queue[next].ayah) next--;
+  qIndex = next;
+  playNext();
+}
+document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (e.target.isContentEditable || e.target.closest?.('input, textarea, select, a[href], summary')) return;
+  // Preserve native button activation; allow arrows just after clicking Play.
+  if (e.target.closest?.('button') && (e.key === ' ' || !e.target.closest('#playBtn, #pauseBtn, #stopBtn'))) return;
+  if (e.key === ' ') {
+    e.preventDefault();
+    if (!e.repeat) $(playing ? 'pauseBtn' : 'playBtn').click();
+  } else if (playing && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    e.preventDefault();
+    const forward = document.documentElement.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+    if (!e.repeat) moveAyah(e.key === forward ? 1 : -1);
+  }
+});
 $('localFiles').addEventListener('change', (e) => {
   localUrls = {};
   const from = Number($('fromAyah').value) || 1;
