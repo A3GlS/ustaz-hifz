@@ -63,6 +63,34 @@ test('buildCumulativeQueue links ayahs cumulatively', () => {
   assert.throws(() => S.buildCumulativeQueue({ surah: surahs[111], fromAyah: 1, toAyah: 9 }));
 });
 
+test('buildCumulativeQueue plays a single ayah once by default', () => {
+  const surah = surahs[111];
+  const opts = { surah, fromAyah: surah.ayahs, toAyah: surah.ayahs };
+  const q = S.buildCumulativeQueue(opts);
+  assert.deepEqual(q.map((x) => [x.ayah, x.repeatIndex, x.cumulative]), [[surah.ayahs, 1, false]]);
+  assert.equal(S.buildCumulativeQueue({ ...opts, repeatsPerAyah: 100 }).length, 100);
+});
+
+test('buildCumulativeQueue repeats each step from the selected starting ayah', () => {
+  const q = S.buildCumulativeQueue({ surah: surahs[111], fromAyah: 2, toAyah: 3, repeatsPerAyah: 2 });
+  // Each repeat of step two plays 3 on its own, then links 2 and 3.
+  assert.deepEqual(q.map((x) => [x.ayah, x.repeatIndex, x.rangeRepeatIndex]), [
+    [2, 1, 1], [2, 2, 1],
+    [3, 1, 2], [2, 1, 2], [3, 1, 2],
+    [3, 2, 2], [2, 2, 2], [3, 2, 2],
+  ]);
+});
+
+test('buildCumulativeQueue rejects invalid ranges and repeat counts', () => {
+  const surah = surahs[111];
+  for (const [fromAyah, toAyah] of [[0, 1], [3, 2], [1.5, 2]]) {
+    assert.throws(() => S.buildCumulativeQueue({ surah, fromAyah, toAyah }));
+  }
+  for (const repeatsPerAyah of [0, 1.5, 101]) {
+    assert.throws(() => S.buildCumulativeQueue({ surah, fromAyah: 1, toAyah: 2, repeatsPerAyah }), /repeatsPerAyah/);
+  }
+});
+
 test('plan sessions carry 3-tier labels', () => {
   const plan = S.buildPlan({ surah: surahs[0], fromAyah: 1, toAyah: 7, ayahsPerDay: 7, startDate: '2027-02-01' });
   assert.deepEqual([...new Set(plan.map((x) => x.tier))].sort(), ['distant', 'new', 'recent']);
